@@ -34,7 +34,7 @@
 
 ## Требования
 
-- Готовые сборки: **Linux** x86_64 / arm64 (статические, musl), **macOS** Apple Silicon / Intel, **Windows** x64 и Docker-образ (amd64 + arm64) - см. [релизы](https://github.com/sheinices/crabindex/releases/latest)
+- Готовые сборки: **Linux** x86_64 / arm64 (статические, musl), **macOS** Apple Silicon / Intel, **Windows** x64 и Docker-образ (amd64 + arm64) - см. [релизы](https://github.com/lampa32/crabindex/releases/latest)
 - Для продакшена рекомендуется Linux (systemd, cron); для полной базы - 10+ ГБ на диске
 - Для обхода Cloudflare (FlareSolverr) - от 2 ядер и 4 ГБ памяти, см. [требования](docs/docs/configuration/flaresolverr.md)
 - Для сборки из исходников нужны **Rust** stable ([rustup](https://rustup.rs)), **Node.js 26 LTS** и **npm 12**
@@ -80,13 +80,13 @@ HDD и сетевые диски (SMB, NFS) не подходят: на милл
 
    ```bash
    # с вопросами: путь админ-панели, ставить ли FlareSolverr
-   curl -fsSL https://raw.githubusercontent.com/sheinices/crabindex/main/scripts/install.sh | sudo bash
+   curl -fsSL https://raw.githubusercontent.com/lampa32/crabindex/main/scripts/install.sh | sudo bash
 
    # сразу с обходом Cloudflare (FlareSolverr + cffetch в Docker, лимиты по ресурсам сервера)
-   curl -fsSL https://raw.githubusercontent.com/sheinices/crabindex/main/scripts/install.sh | sudo bash -s -- --flaresolverr
+   curl -fsSL https://raw.githubusercontent.com/lampa32/crabindex/main/scripts/install.sh | sudo bash -s -- --flaresolverr
 
    # без FlareSolverr и без вопросов
-   curl -fsSL https://raw.githubusercontent.com/sheinices/crabindex/main/scripts/install.sh | sudo bash -s -- --no-flaresolverr --yes
+   curl -fsSL https://raw.githubusercontent.com/lampa32/crabindex/main/scripts/install.sh | sudo bash -s -- --no-flaresolverr --yes
    ```
 
 2. Выберите язык установщика (русский или английский; сразу - `--lang ru|en`), путь админ-панели (`/admin` или свой) и источник базы: синхронизация с `sync.crab.rip` (рекомендуется, `--db sync`) или собственный парсинг трекеров (`--db parse`, FlareSolverr предлагается только в этом режиме). Если порт 9117 занят, установщик предложит ближайший свободный; свой порт - `--port 9120`.
@@ -104,13 +104,13 @@ HDD и сетевые диски (SMB, NFS) не подходят: на милл
    ```bash
    docker run -d --name crabindex --restart unless-stopped -p 9117:9117 \
      -v crabindex-config:/app/config -v crabindex-data:/app/Data \
-     ghcr.io/sheinices/crabindex:latest
+     ghcr.io/lampa32/crabindex:latest
    ```
 
    Или стек с FlareSolverr, WARP и cffetch для трекеров за Cloudflare на основе [docker-compose.example.yml](docker-compose.example.yml):
 
    ```bash
-   git clone https://github.com/sheinices/crabindex.git && cd crabindex
+   git clone https://github.com/lampa32/crabindex.git && cd crabindex
    cp docker-compose.example.yml docker-compose.yml
    docker compose up -d
    ```
@@ -122,7 +122,7 @@ HDD и сетевые диски (SMB, NFS) не подходят: на милл
 
 ### macOS
 
-1. Скачайте [`crabindex-macos-arm64.tar.gz`](https://github.com/sheinices/crabindex/releases/latest/download/crabindex-macos-arm64.tar.gz) (Apple Silicon) или [`crabindex-macos-x86_64.tar.gz`](https://github.com/sheinices/crabindex/releases/latest/download/crabindex-macos-x86_64.tar.gz) (Intel).
+1. Скачайте [`crabindex-macos-arm64.tar.gz`](https://github.com/lampa32/crabindex/releases/latest/download/crabindex-macos-arm64.tar.gz) (Apple Silicon) или [`crabindex-macos-x86_64.tar.gz`](https://github.com/lampa32/crabindex/releases/latest/download/crabindex-macos-x86_64.tar.gz) (Intel).
 2. Распакуйте и подготовьте конфиг:
 
    ```bash
@@ -137,7 +137,7 @@ HDD и сетевые диски (SMB, NFS) не подходят: на милл
 
 ### Windows
 
-1. Скачайте [`crabindex-windows-x86_64.zip`](https://github.com/sheinices/crabindex/releases/latest/download/crabindex-windows-x86_64.zip) и распакуйте, например, в `C:\crabindex` (чтобы `crabindex.exe`, `wwwroot\` и `Data\` лежали прямо в нём).
+1. Скачайте [`crabindex-windows-x86_64.zip`](https://github.com/lampa32/crabindex/releases/latest/download/crabindex-windows-x86_64.zip) и распакуйте, например, в `C:\crabindex` (чтобы `crabindex.exe`, `wwwroot\` и `Data\` лежали прямо в нём).
 2. В PowerShell:
 
    ```powershell
@@ -152,7 +152,7 @@ HDD и сетевые диски (SMB, NFS) не подходят: на милл
 ### Из исходников
 
 ```bash
-git clone https://github.com/sheinices/crabindex.git && cd crabindex
+git clone https://github.com/lampa32/crabindex.git && cd crabindex
 make web        # Vue SPA → wwwroot/
 make release    # target/release/crabindex
 cp Data/example.yaml init.yaml   # отредактируйте под себя
@@ -333,6 +333,6 @@ GNU Affero General Public License v3.0 или новее. См. файл [LICENS
 - `crabindex-linux-x86_64.tar.gz`, `crabindex-linux-arm64.tar.gz` - статические сборки (musl) с установщиком;
 - `crabindex-macos-arm64.tar.gz`, `crabindex-macos-x86_64.tar.gz`, `crabindex-windows-x86_64.zip`;
 - `SHA256SUMS`;
-- Docker-образ `ghcr.io/sheinices/crabindex:<версия>` и `:latest` (amd64 + arm64).
+- Docker-образ `ghcr.io/lampa32/crabindex:<версия>` и `:latest` (amd64 + arm64).
 
 Версия в сборке, `/version` и Swagger берётся из тега.
