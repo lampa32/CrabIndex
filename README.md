@@ -87,6 +87,10 @@ HDD и сетевые диски (SMB, NFS) не подходят: на милл
 
    # без FlareSolverr и без вопросов
    curl -fsSL https://raw.githubusercontent.com/lampa32/crabindex/main/scripts/install.sh | sudo bash -s -- --no-flaresolverr --yes
+
+   # если не работает ввод
+   curl -fsSL https://raw.githubusercontent.com/lampa32/crabindex/main/scripts/install.sh -o /tmp/install.sh
+sudo bash /tmp/install.sh
    ```
 
 2. Выберите язык установщика (русский или английский; сразу - `--lang ru|en`), путь админ-панели (`/admin` или свой) и источник базы: синхронизация с `sync.crab.rip` (рекомендуется, `--db sync`) или собственный парсинг трекеров (`--db parse`, FlareSolverr предлагается только в этом режиме). Если порт 9117 занят, установщик предложит ближайший свободный; свой порт - `--port 9120`.
