@@ -27,7 +27,8 @@ INSTALL_DIR="${INSTALL_DIR:-/opt/crabindex}"
 SERVICE_USER="${SERVICE_USER:-crabindex}"
 SERVICE_NAME="crabindex"
 UNIT_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+#SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-}")" && pwd)"
 
 RESERVED_PATHS=(/ /api /cron /dev /docs /swagger /sync /stats /torznab /health /version
   /lastupdatedb /jsondb /img /assets /openapi.yaml /opensearch.xml /sw.js
