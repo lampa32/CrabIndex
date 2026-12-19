@@ -24,7 +24,7 @@ use crab_core::log::{self, cat};
 
 use crate::version;
 
-pub const REPO: &str = "sheinices/crabindex";
+pub const REPO: &str = "lampa32/crabindex";
 /// Exit code after a successful update; any non-zero code makes systemd restart the unit.
 pub const RESTART_EXIT_CODE: i32 = 75;
 const CHECK_TTL: Duration = Duration::from_secs(6 * 3600);
@@ -738,7 +738,7 @@ mod tests {
     fn parses_github_release() {
         let v = json!({
             "tag_name": "v1.0.4", "name": "v1.0.4", "published_at": "2026-09-26T10:00:00Z", "body": "notes",
-            "html_url": "https://github.com/sheinices/crabindex/releases/tag/v1.0.4",
+            "html_url": "https://github.com/lampa32/crabindex/releases/tag/v1.0.4",
             "assets": [{ "name": "SHA256SUMS", "browser_download_url": "https://x/SHA256SUMS", "size": 10 }]
         });
         let r = parse_release(&v).unwrap();
