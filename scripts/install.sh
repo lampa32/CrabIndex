@@ -15,7 +15,7 @@
 #   sudo scripts/install.sh --update [--bundle ... | --from-source] [--db sync|parse] [--docker-stats]
 #   sudo scripts/install.sh --uninstall [--purge] [--yes]
 #   sudo scripts/install.sh --check
-#   curl -fsSL https://raw.githubusercontent.com/sheinices/crabindex/main/scripts/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/lampa32/crabindex/main/scripts/install.sh | sudo bash
 #     (no bundle and no sources next to the script → downloads the latest GitHub release)
 #
 # Environment: INSTALL_DIR (default /opt/crabindex), SERVICE_USER (default crabindex),
@@ -47,7 +47,7 @@ CARGO_BIN=""
 SOURCE_DIR=""
 SKIP_DEPS=0
 RELEASE_TAG=""
-RELEASE_REPO="${CRABINDEX_REPO:-sheinices/crabindex}"
+RELEASE_REPO="${CRABINDEX_REPO:-lampa32/crabindex}"
 PKG_MGR=""
 LISTEN_PORT=9117
 # --port value ("" = default 9117, or a free one on a fresh install when 9117 is busy).
