@@ -48,7 +48,7 @@ Jackett, для **Sonarr**, **Radarr** и **Prowlarr** — Torznab.
 Выполните команду на сервере. Заранее скачивать архив не нужно.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sheinices/CrabIndex/main/scripts/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/lampa32/CrabIndex/main/scripts/install.sh | sudo bash
 ```
 
 1. Выберите язык и путь к админ-панели. По умолчанию это `/admin`.
@@ -71,7 +71,7 @@ docker run -d --name crabindex --restart unless-stopped \
   -p 127.0.0.1:9117:9117 \
   -v crabindex-config:/app/config \
   -v crabindex-data:/app/Data \
-  ghcr.io/sheinices/crabindex:latest
+  ghcr.io/lampa32/crabindex:latest
 ```
 
 Для доступа с телевизора добавьте перед именем образа ещё один параметр
@@ -237,7 +237,7 @@ docker compose pull crabindex
 docker compose up -d crabindex
 ```
 
-**Один контейнер.** Выполните `docker pull ghcr.io/sheinices/crabindex:latest`
+**Один контейнер.** Выполните `docker pull ghcr.io/lampa32/crabindex:latest`
 и пересоздайте контейнер с [теми же томами](#docker).
 
 **Windows, macOS и ручная установка.** Остановите сервер. Возьмите из нового
@@ -288,7 +288,7 @@ docker compose up -d crabindex
 интерфейсов указаны в [`.nvmrc`](.nvmrc) и [`web/package.json`](web/package.json).
 
 ```bash
-git clone https://github.com/Sheinices/CrabIndex.git
+git clone https://github.com/lampa32/CrabIndex.git
 cd CrabIndex
 make web
 make release
