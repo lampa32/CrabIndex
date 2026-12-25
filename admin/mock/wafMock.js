@@ -18,7 +18,7 @@ export const BUILTIN_DOMAINS = [
   'krilzov.it',
   'myds.me',
   'lampa.stream',
-  'bylampa.online',
+  'byskaz.ru',
   'abhq.ru',
   'abmsx.tech',
   'akter.black',
